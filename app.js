@@ -51,14 +51,20 @@ document.querySelectorAll('dialog').forEach(dialog => {
 // ---------- Formulários (só confirmam com resposta JSON ok:true) ----------
 const guestFields = document.getElementById('guest-fields');
 const addGuest = document.querySelector('.add-guest');
-guestFields.addEventListener('input', () => { addGuest.hidden = ![...guestFields.querySelectorAll('input')].every(i => i.value.trim()); });
+const MAX_GUESTS = 6; // limite de convidados por confirmação
+function updateAddGuest() {
+  const inputs = [...guestFields.querySelectorAll('input')];
+  addGuest.hidden = inputs.length >= MAX_GUESTS || !inputs.every(i => i.value.trim());
+}
+guestFields.addEventListener('input', updateAddGuest);
 addGuest.addEventListener('click', () => {
   const n = guestFields.children.length + 1;
+  if (n > MAX_GUESTS) { addGuest.hidden = true; return; }
   const label = document.createElement('label');
   label.textContent = `Nome completo do convidado ${n} (opcional)`;
   const input = document.createElement('input');
   input.name = `guest${n}`; input.maxLength = 150; input.placeholder = 'Nome e sobrenome';
-  label.append(input); guestFields.append(label); input.focus(); addGuest.hidden = true;
+  label.append(input); guestFields.append(label); input.focus(); updateAddGuest();
 });
 function safeURL(value) { try { const u = new URL(value, location.href); return u.protocol === 'https:' ? u.href : null; } catch { return null; } }
 // QR Code: aceita arquivo do próprio site (ex.: assets/pix-qr.svg) ou endereço https
@@ -103,7 +109,7 @@ for (const [id, type] of [['rsvp-form', 'rsvp'], ['message-form', 'message']]) {
     if (!config.sheetsEndpoint) return;
     const data = Object.fromEntries(new FormData(form));
     const payload = type === 'rsvp'
-      ? { type, names: [...guestFields.querySelectorAll('input')].map(i => i.value.trim()).filter(Boolean), phone: data.phone.trim() }
+      ? { type, names: [...guestFields.querySelectorAll('input')].map(i => i.value.trim()).filter(Boolean).slice(0, MAX_GUESTS), phone: data.phone.trim() }
       : { type, name: data.name.trim(), message: data.message.trim() };
     if (type === 'rsvp' && !/^\+?[\d\s().-]{10,22}$/.test(payload.phone)) { status.textContent = 'Confira o telefone e inclua o DDD.'; return; }
     if (type === 'message' && (!payload.name || !payload.message)) { status.textContent = 'Preencha seu nome e a mensagem.'; return; }
