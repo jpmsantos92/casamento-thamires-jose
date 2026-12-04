@@ -1,10 +1,12 @@
-# Integração pendente
+# Confirmação de presença e mensagens
 
-Na planilha de destino, abra Extensões > Apps Script e cole GoogleAppsScript.gs.
-Publique como aplicativo da Web executando como proprietário e com acesso aos convidados. Copie o endereço de implantação terminado em /exec para sheetsEndpoint em dist/config.js. O link de edição da planilha, sozinho, não é um endpoint de formulário.
+Planilha: "Casamento Thamires & José Pedro — Confirmações e mensagens" (Google Drive de jpmsantos921@gmail.com),
+abas Presenças e Mensagens.
 
-Antes de liberar para convidados, valide um envio de presença e um de mensagem no endereço do site, confirmando a resposta JSON e as linhas nas abas Presenças e Mensagens. O envio só exibe sucesso após receber {ok:true}. Se o ambiente de publicação bloquear a resposta por CORS, será necessário um endpoint intermediário no site; nunca use no-cors como confirmação de gravação.
+1. Na planilha, abra Extensões > Apps Script, apague o conteúdo e cole GoogleAppsScript.gs. Salve.
+2. Implantar > Nova implantação > tipo "App da Web". Executar como: Eu. Quem pode acessar: Qualquer pessoa. Implantar e autorizar.
+3. Copie o "URL do app da Web" (termina em /exec) para sheetsEndpoint em config.js.
+4. Teste um envio de presença e um de mensagem no site e confira as linhas nas abas.
 
-Preencha pixQrImage, pixCopyPaste e creditCardUrl no mesmo arquivo quando disponíveis. Substitua hero.webp, photo1.webp, photo2.webp e photo3.webp e o texto de história quando forem definidos.
-
-O mapa incorporado usa o endereço da referência; o botão Como chegar conserva o link exato fornecido. Conferir visualmente o marcador antes da abertura aos convidados.
+Ao alterar o script depois, use Implantar > Gerenciar implantações > editar > Nova versão, para manter o mesmo endereço.
+O site só mostra sucesso quando recebe {ok:true} do script.

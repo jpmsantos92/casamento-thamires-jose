@@ -1,0 +1,10 @@
+/* Abertura "câmera atravessa o convite", desenhada em canvas para manter a nitidez no zoom. */
+html.welcome-active,html.welcome-active body{overflow:hidden;overscroll-behavior:none}
+.welcome[hidden]{display:none}
+.welcome{position:fixed;inset:0;z-index:1000;height:100dvh;overflow:hidden;background:#58b5e3;opacity:1;transition:opacity .7s ease;isolation:isolate;touch-action:none;cursor:pointer}
+.welcome.leaving{opacity:0}
+.welcome-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.welcome-enter{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;border:0;background:#faf4ecdd;border-radius:30px;color:#23495a;padding:10px 20px;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .5s}
+.welcome-enter span{display:inline-block;margin-left:10px}
+.welcome.playing .welcome-enter,.welcome-enter:focus-visible{opacity:.9}
+@media(prefers-reduced-motion:reduce){.welcome{transition-duration:.2s}}
