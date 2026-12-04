@@ -1,9 +1,9 @@
 /* Site do casamento de Thamires e José Pedro — layout novo (dez/2026). */
 
-@font-face{font-family:Mourich;src:url('assets/fonts/mourich-regular.woff') format('woff');font-weight:400;font-display:swap}
-@font-face{font-family:Mourich;src:url('assets/fonts/mourich-bold.woff') format('woff');font-weight:700;font-display:swap}
-@font-face{font-family:'Crimson Text';src:url('assets/fonts/crimson-italic.woff') format('woff');font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:'Crimson Text';src:url('assets/fonts/crimson-regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Mourich;src:url('assets/fonts/mourich-regular.woff?v=2') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Mourich;src:url('assets/fonts/mourich-bold.woff?v=2') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url('assets/fonts/crimson-italic.woff?v=2') format('woff');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url('assets/fonts/crimson-regular.woff?v=2') format('woff');font-style:normal;font-weight:400;font-display:swap}
 
 :root{
   --cream:#fbf6ef;
